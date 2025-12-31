@@ -65,7 +65,7 @@
 
 
 // src/api.js
-const API_BASE_URL = "http://127.0.0.1:8002/api";
+const API_BASE_URL = "/api";
 
 // Utility to safely parse text -> JSON and return { ok: bool, data: object, error: string }
 const safeParse = async (response) => {

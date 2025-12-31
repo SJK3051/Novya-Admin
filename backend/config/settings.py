@@ -10,7 +10,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # -----------------------------
 SECRET_KEY = "CHANGE_THIS_TO_A_SECURE_KEY"
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = ["*"]
+CSRF_TRUSTED_ORIGINS = [
+    "http://3.83.17.234",
+    "http://3.83.17.234:80",
+    "http://3.83.17.234:8001",
+    "http://novya_backend:8001",
+]
+USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'http')
 
 # -----------------------------
 # INSTALLED APPS
@@ -72,16 +80,18 @@ WSGI_APPLICATION = "config.wsgi.application"
 # -----------------------------
 # POSTGRESQL DATABASE (HARDCODED)
 # -----------------------------
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "novya",
-        "USER": "postgres",
-        "PASSWORD": "12345",
-        "HOST": "127.0.0.1",
-        "PORT": "5432",
+        "NAME": os.getenv("DB_NAME"),
+        "USER": os.getenv("DB_USER"),
+        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "HOST": os.getenv("DB_HOST"),
+        "PORT": os.getenv("DB_PORT"),
     }
 }
+    
 
 # -----------------------------
 # PASSWORD VALIDATION
